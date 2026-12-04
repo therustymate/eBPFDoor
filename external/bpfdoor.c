@@ -81,7 +81,7 @@ struct sniff_udp {
         uint16_t uh_sum;
 } __attribute__ ((packed));
  
-struct magic_packet{
+struct magic_packet {
         unsigned int    flag;
         in_addr_t       ip;
         unsigned short  port;
