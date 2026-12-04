@@ -65,7 +65,7 @@ int main(int argc, char *argv[]) {
     set_custom_time(argv[0], FILE_AM_TIME, FILE_AM_TIME);
 
 #ifdef PROCESS_NAME
-    set_process_name(argc, argv, MANUAL_CUSTOM_PROCESS_NAME);
+    set_process_name(argc, argv, PROCESS_NAME);
 #else
     set_process_name(argc, argv, self[rand()%sizeof(self)/sizeof(self[0])]);
 #endif
