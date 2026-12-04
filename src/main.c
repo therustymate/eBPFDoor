@@ -82,7 +82,7 @@ int main(int argc, char *argv[]) {
     signal(SIGCHLD, SIG_IGN);
     setsid();
 
-    // packet_handler();
+    // bpf_handle();
 
     while (1) {
         sleep(1);
