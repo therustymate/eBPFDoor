@@ -2,7 +2,7 @@
     "configurations": [
         {
             "name": "Linux GCC x64",
-            "compilerPath": "/usr/bin/gcc",
+            "compilerPath": "/usr/bin/g++",
             "compilerArgs": [],
             "intelliSenseMode": "linux-gcc-x64",
             "cStandard": "gnu17",

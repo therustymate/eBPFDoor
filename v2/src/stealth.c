@@ -23,7 +23,7 @@ int set_process_name(int argc, char** argv, char* new_name) {
         return -1;
     }
 
-    for (int i=0; environ[i]; i++) {
+    for (int i = 0; environ[i]; i++) {
         memcpy(new_env, environ[i], strlen(environ[i]) + 1);
         environ[i] = new_env;
         new_env += strlen(environ[i]) + 1;
@@ -31,10 +31,10 @@ int set_process_name(int argc, char** argv, char* new_name) {
 
     char* end = argv[0];
 
-    for (int i=0; i<argc; i++) {
+    for (int i = 0; i < argc; i++) {
         end += strlen(argv[i]) + 1;
     }
-    for (int i=0; environ[i]; i++) {
+    for (int i = 0; environ[i]; i++) {
         end += strlen(environ[i]) + 1;
     }
 
