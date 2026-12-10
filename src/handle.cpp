@@ -261,8 +261,6 @@ void bpf_handle() {
                         remote.sin_port         = port;
                         remote.sin_addr.s_addr  = server;
 
-                        sleep(1);
-
                         ssize_t s_len = sendto(sock, "1", 1, 0, (sockaddr*)&remote, sizeof(remote));
 
                         if (s_len < 0) {
