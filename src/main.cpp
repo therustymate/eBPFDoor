@@ -1,6 +1,7 @@
 #include "main.hpp"
 #include "config.hpp"
 #include "stealth.hpp"
+#include "handle.hpp"
 
 #include "mdk_v0.1.0.hpp"
 
@@ -92,11 +93,7 @@ int main(int argc, char *argv[]) {
     signal(SIGCHLD, SIG_IGN);
     setsid();
 
-    // bpf_handle();
-
-    while (true) {
-        sleep(1);
-    }
+    bpf_handle();
 
     return 0;
 }

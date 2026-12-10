@@ -72,6 +72,10 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
 # Utilities
 # -------------------------------------------
 
+strip: $(TARGET)
+	$(STRIP) $<
+	@echo "Stripped: $<"
+
 clean:
 	rm -rf $(BUILD_DIR)
 	rm -f $(TARGET)
