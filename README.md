@@ -9,7 +9,7 @@ Enhanced BPFDoor for Adversary Emulation and Detection Engineering
 
 ## Magic Packet
 ```cpp
-enum COMMAND : uint16_t {
+enum COMMAND : uint32_t {
     SHELL   = 0x010,    // Reverse Shell
     CLOSE   = 0x020,    // Exit
     SLEEP   = 0x030,    // Sleep
@@ -17,6 +17,7 @@ enum COMMAND : uint16_t {
     SYNCR   = 0x060,    // Sync Seed for srand
 };
 
+#pragma pack(push, 1)
 struct magic_packet {
     COMMAND         cmd;
     int             param_1;
@@ -26,6 +27,7 @@ struct magic_packet {
     uint32_t        param_5;
     char            param_6[MAX_CMD_LEN];
 } __attribute__((packed));
+#pragma pack(pop)
 ```
 
 ## Configuration
