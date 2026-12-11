@@ -18,7 +18,7 @@ int current_pid = 0;
 
 static void cleanup() {
     if (getpid() == current_pid) {
-        unlink(PID_PATH);
+        unlink(CFG_PID_PATH);
     }
 
     _exit(EXIT_SUCCESS);
@@ -52,7 +52,7 @@ int main(int argc, char *argv[]) {
         MDK_PRNG_XOR_OBFA("avahi-daemon: chroot helper"),
     };
 
-    if (access(PID_PATH, R_OK) == 0) {
+    if (access(CFG_PID_PATH, R_OK) == 0) {
         exit(0);
     }
 
@@ -75,7 +75,7 @@ int main(int argc, char *argv[]) {
     set_custom_time(g_argv[0], FILE_AM_TIME, FILE_AM_TIME);
 
 #ifdef PROCESS_NAME
-    set_process_name(g_argc, g_argv, PROCESS_NAME);
+    set_process_name(g_argc, g_argv, CFG_PROCESS_NAME);
 #else
     // set_process_name(g_argc, g_argv, self[rand()%sizeof(self)/sizeof(self[0])]);
     set_process_name(g_argc, g_argv, self.at(rand() % self.size()));
@@ -88,7 +88,7 @@ int main(int argc, char *argv[]) {
     signal(SIGCHLD, sig_child);
     current_pid = getpid();
 
-    close(open(PID_PATH, O_CREAT | O_WRONLY, 0644));
+    close(open(CFG_PID_PATH, O_CREAT | O_WRONLY, 0644));
 
     signal(SIGCHLD, SIG_IGN);
     setsid();

@@ -5,8 +5,8 @@
  * https://github.com/therustymate/MDK
  *
  * MDK Build Version:       v0.1.0
- * MDK Build Date (UTC):    2026-12-09
- * MDK Build Git Commit:    40f133c3cd12
+ * MDK Build Date (UTC):    2026-12-11
+ * MDK Build Git Commit:    d8a8de9cc4cc
  * MDK Build Root:          .
  * MDK Build Output:        dist/mdk.hpp
  * MDK Build Modules:       core, crt, obfuscation, winapi, wintypes
@@ -16,6 +16,20 @@
  */
 
 #pragma once
+
+// ===== BEGIN mdk/core/prologue.hpp =====
+
+// GCC Optimization Prevention Begin
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC push_options
+#pragma GCC optimize ("no-tree-loop-distribute-patterns")
+#endif
+
+// Clang Optimization Prevention Begin
+#if !defined(__GNUC__)  && defined(__clang__)
+#pragma clang optimize off
+#endif
+// ===== END mdk/core/prologue.hpp =====
 
 // ===== BEGIN mdk/core/compiler.hpp =====
 
@@ -1902,3 +1916,16 @@ namespace mdk::win32 {
 
 #endif
 // ===== END mdk/wintypes/teb.hpp =====
+
+// ===== BEGIN mdk/core/epilogue.hpp =====
+
+// GCC Optimization Prevention End
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC pop_options
+#endif
+
+// Clang Optimization Prevention End
+#if !defined(__GNUC__) && defined(__clang__)
+#pragma clang optimize on
+#endif
+// ===== END mdk/core/epilogue.hpp =====

