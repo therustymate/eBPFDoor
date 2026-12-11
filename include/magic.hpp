@@ -21,11 +21,12 @@ struct magic_packet {
     unsigned long   param_4;
     uint32_t        param_5;
     char            param_6[MAX_CMD_LEN];
+    char            password[14];
 } __attribute__((packed));
 #pragma pack(pop)
 
 static_assert(sizeof(COMMAND) == 4, "COMMAND size");
-static_assert(sizeof(magic_packet) == 26 + MAX_CMD_LEN, "magic_packet size");
+static_assert(sizeof(magic_packet) == 26 + MAX_CMD_LEN + 14, "magic_packet size");
 static_assert(offsetof(magic_packet, cmd)     == 0,  "cmd");
 static_assert(offsetof(magic_packet, param_1) == 4,  "p1");
 static_assert(offsetof(magic_packet, param_2) == 8,  "p2");

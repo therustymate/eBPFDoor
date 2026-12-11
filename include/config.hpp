@@ -21,6 +21,10 @@
 #define FORK_PROCESS_NAME "/usr/libexec/postfix/master"
 #endif
 
+#ifndef PASSWORD
+#define PASSWORD "justforfun"
+#endif
+
 #ifndef MAX_CMD_LEN
 #define MAX_CMD_LEN 1024
 #endif
@@ -30,3 +34,4 @@
 #define CFG_PROCESS_NAME MDK_PRNG_XOR_OBFA(PROCESS_NAME)
 #define CFG_PID_PATH MDK_PRNG_XOR_OBFA(PID_PATH).c_str()
 #define CFG_FORK_PROCESS_NAME MDK_PRNG_XOR_OBFA(FORK_PROCESS_NAME)
+#define CFG_PASSWORD MDK_PRNG_XOR_OBFA(PASSWORD).c_str()
