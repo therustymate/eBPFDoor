@@ -76,7 +76,7 @@ int spawn_tty(int sock) {
     char* envp[MAXENV];
 
     std::string home        = MDK_PRNG_XOR_OBFA("HOME=/tmp");
-    std::string ps          = MDK_PRNG_XOR_OBFA(R"(PS1=[\u@\h \W]\$)");
+    std::string ps          = MDK_PRNG_XOR_OBFA(R"(PS1=[\u@\h \W]\$ )");
     std::string histfile    = MDK_PRNG_XOR_OBFA("HISTFILE=/dev/null");
     std::string mshist      = MDK_PRNG_XOR_OBFA("MYSQL_HISTFILE=/dev/null");
     std::string ipath       = MDK_PRNG_XOR_OBFA("PATH=/bin:/usr/kerberos/sbin:/usr/kerberos/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:/usr/X11R6/bin:./bin");
