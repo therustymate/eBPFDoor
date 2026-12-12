@@ -126,6 +126,10 @@ def main():
         # in_addr_t는 network-byte-order uint32 → big-endian으로 읽어 정수화
         p4 = struct.unpack('>I', socket.inet_aton(a.server_ip))[0]
     elif a.cmd == 'shell':
+        p3 = a.server_port
+        # C++: in_addr_t server = static_cast<in_addr_t>(mp->param_4);
+        # in_addr_t는 network-byte-order uint32 → big-endian으로 읽어 정수화
+        p4 = struct.unpack('>I', socket.inet_aton(a.server_ip))[0]
         p6 = a.command.encode('utf-8')
         # C++: size_t cmd_size = static_cast<size_t>(mp->param_4);
         p4 = len(p6) + 1        # NUL 포함 길이 (필요 없으면 +1 제거)
