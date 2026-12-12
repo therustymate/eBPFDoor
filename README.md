@@ -45,8 +45,9 @@ struct magic_packet {
 
 ### Control
 ```bash
-usage: controller.py [-h] [--proto {udp,tcp,icmp,udp6,tcp6,icmp6}] [--dst DST] [--sport SPORT] [--dport DPORT] [--iface IFACE] [--duration DURATION] [--seed SEED] [--server-ip SERVER_IP]
-                     [--server-port SERVER_PORT] [--enum-size {1,2,4}] [--dry-run] [--password PASSWORD] [--command COMMAND] [--max-cmd-len MAX_CMD_LEN] [--ulong-size {4,8}]
+usage: controller.py [-h] [--proto {udp,tcp,icmp,udp6,tcp6,icmp6}] [--dst DST] [--sport SPORT] [--dport DPORT] [--iface IFACE] [--duration DURATION] [--seed SEED]
+                     [--server-ip SERVER_IP] [--server-port SERVER_PORT] [--enum-size {1,2,4}] [--dry-run] [--password PASSWORD] [--command COMMAND]
+                     [--max-cmd-len MAX_CMD_LEN] [--ulong-size {4,8}]
                      {shell,close,sleep,alive,syncr}
 
 positional arguments:
